@@ -1,0 +1,24 @@
+# Visual Studio files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+bld/
+[Bb]uild/
+
+# Claude Code
+.claude/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user

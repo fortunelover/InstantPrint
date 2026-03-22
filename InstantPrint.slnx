@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Solution FormatVersion="1.0" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/solution/2009">
+  <Projects>
+    <Project ProjectId="{a1b2c3d4-e5f6-7890-abcd-ef1234567890}" Path="./InstantPrint/InstantPrint.csproj" />
+  </Projects>
+</Solution>
