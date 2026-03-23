@@ -11,7 +11,7 @@
         <!-- 布尔转可见性转换器 -->
         <local:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
 
-            <!-- 现代化按钮样式 -->
+        <!-- 现代化按钮样式 -->
         <Style x:Key="ModernButton" TargetType="Button">
             <Setter Property="Background" Value="#0078D4"/>
             <Setter Property="Foreground" Value="White"/>
@@ -101,114 +101,92 @@
             </Setter>
         </Style>
 
-        <!--
-            现代化 ComboBox 样式
-            功能说明:
-            - 白色背景 + 圆角边框 (CornerRadius="4")
-            - 无边框线条 (BorderThickness="0")
-            - 下拉箭头：灰色三角形路径
-            - 下拉列表：白色背景 + 圆角 + 阴影效果
-            - 悬停效果：蓝色背景 (#0078D4) + 白色文字
-            - 选中效果：浅灰色背景 (#E0E0E0)
-        -->
+        <!-- ComboBox 样式 - 白色背景 -->
         <Style TargetType="ComboBox">
             <Setter Property="Background" Value="White"/>
-            <Setter Property="BorderBrush" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="BorderBrush" Value="#DCDFE6"/>
+            <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="8,6"/>
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="Foreground" Value="Black"/>
-            <!-- 下拉项容器样式 -->
-            <Setter Property="ItemContainerStyle">
-                <Setter.Value>
-                    <Style TargetType="ComboBoxItem">
-                        <Setter Property="OverridesDefaultStyle" Value="True"/>
-                        <Setter Property="Padding" Value="8,4"/>
-                        <Setter Property="Foreground" Value="Black"/>
-                        <Setter Property="Background" Value="White"/>
-                        <Setter Property="Margin" Value="4,2"/>
-                        <Setter Property="Template">
-                            <Setter.Value>
-                                <!-- ComboBoxItem 模板：每个下拉项 -->
-                                <ControlTemplate TargetType="ComboBoxItem">
-                                    <Border x:Name="Bd"
-                                            Background="{TemplateBinding Background}"
-                                            Padding="{TemplateBinding Padding}"
-                                            CornerRadius="4">
-                                        <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
-                                    </Border>
-                                    <ControlTemplate.Triggers>
-                                        <!-- 选中项：浅灰色背景 -->
-                                        <Trigger Property="IsSelected" Value="True">
-                                            <Setter TargetName="Bd" Property="Background" Value="#E0E0E0"/>
-                                        </Trigger>
-                                    </ControlTemplate.Triggers>
-                                </ControlTemplate>
-                            </Setter.Value>
-                        </Setter>
-                    </Style>
-                </Setter.Value>
-            </Setter>
-            <!-- 主模板 -->
+            <Setter Property="Height" Value="35"/>
             <Setter Property="Template">
                 <Setter.Value>
-                    <!-- ComboBox 主模板 -->
                     <ControlTemplate TargetType="ComboBox">
                         <Grid>
-                            <!-- 白色圆角背景 -->
-                            <Border x:Name="Border"
-                                    Background="White"
-                                    CornerRadius="4"
-                                    BorderThickness="0"/>
-                            <!-- 内容区域：显示选中项 + 下拉箭头 -->
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="15"/>
-                                </Grid.ColumnDefinitions>
-                                <!-- 选中项内容 -->
-                                <ContentPresenter x:Name="PART_ContentPresenter"
-                                                  Content="{TemplateBinding SelectionBoxItem}"
-                                                  ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
-                                                  Margin="8,0"
-                                                  VerticalAlignment="Center"
-                                                  HorizontalAlignment="Left"
-                                                  Grid.Column="0"/>
-                                <!-- 下拉箭头（灰色三角形） -->
-                                <Path Grid.Column="1"
-                                      Data="M0,0 L5,5 L10,0 Z"
-                                      Fill="#666"
-                                      HorizontalAlignment="Center"
-                                      VerticalAlignment="Center"
-                                      Stretch="Uniform"/>
-                            </Grid>
-                            <!-- 透明 ToggleButton：覆盖整个区域响应点击 -->
-                            <ToggleButton x:Name="ToggleButton"
-                                          Focusable="False"
-                                          Background="Transparent"
-                                          BorderThickness="0"
-                                          IsChecked="{Binding Path=IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <!-- 下拉弹窗 -->
-                            <Popup x:Name="PART_Popup"
-                                   Placement="Bottom"
-                                   IsOpen="{TemplateBinding IsDropDownOpen}"
-                                   AllowsTransparency="True"
-                                   Focusable="False"
-                                   PopupAnimation="Slide"
-                                   MinWidth="{Binding ActualWidth, ElementName=PART_ContentPresenter}">
-                                <!-- 下拉列表容器：白色圆角 + 阴影 -->
-                                <Border x:Name="DropDownBorder"
-                                        Background="White"
-                                        CornerRadius="4"
-                                        BorderThickness="0">
-                                    <Border.Effect>
-                                        <DropShadowEffect BlurRadius="8" ShadowDepth="1" Opacity="0.2" Direction="270"/>
-                                    </Border.Effect>
-                                    <ScrollViewer x:Name="DropDownScrollViewer">
+
+                            <ToggleButton Margin="3"
+                        x:Name="ToggleButton"
+                        Background="White"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        HorizontalContentAlignment="Stretch"
+
+                                IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border 
+                                    x:Name="border"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="4">
+                                            <ContentPresenter 
+                                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="border" Property="Background" Value="#F5F7FA"/>
+                                                <Setter TargetName="border" Property="BorderBrush" Value="#C0C4CC"/>
+                                            </Trigger>
+                                            <Trigger Property="IsPressed" Value="True">
+                                                <Setter TargetName="border" Property="Background" Value="#E9ECF1"/>
+                                            </Trigger>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="border" Property="Background" Value="#F5F7FA"/>
+                                                <Setter TargetName="border" Property="BorderBrush" Value="#C0C4CC"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                                <Grid>
+                                    <TextBlock 
+                                Text="{TemplateBinding SelectionBoxItem}"
+                                Margin="{TemplateBinding Padding}"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"/>
+                                    <Path 
+                                x:Name="Arrow"
+                                Width="8"
+                                Height="4"
+                                Fill="Black"
+                                Data="M0,0 L4,4 L8,0 Z"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Margin="0,0,10,0"/>
+                                </Grid>
+
+                            </ToggleButton>
+                            <Popup 
+                        x:Name="Popup"
+                        Placement="Bottom"
+                        IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}"
+                        PopupAnimation="Slide"
+                                PlacementTarget="{Binding ElementName=ToggleButton}"
+                        AllowsTransparency="True">
+                                
+                                <Border 
+                            BorderThickness="1" 
+                                     Width="{Binding ActualWidth, ElementName=ToggleButton}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            Background="White">
+                                    <ScrollViewer>
                                         <ItemsPresenter/>
                                     </ScrollViewer>
                                 </Border>
                             </Popup>
+                            
                         </Grid>
                     </ControlTemplate>
                 </Setter.Value>
@@ -416,7 +394,7 @@
                                 <!-- 打印方向 -->
                                 <StackPanel Margin="0,0,10,0">
                                     <TextBlock Text="打印方向" Style="{StaticResource LabelStyle}"/>
-                                    <ComboBox x:Name="CmbOrientation" SelectedIndex="1" Height="30">
+                                    <ComboBox x:Name="CmbOrientation" SelectedIndex="1">
                                         <ComboBoxItem Content="横向 (Landscape)"/>
                                         <ComboBoxItem Content="纵向 (Portrait)"/>
                                     </ComboBox>
@@ -425,7 +403,7 @@
                                 <!-- 纸张大小 -->
                                 <StackPanel Margin="0,0,10,0">
                                     <TextBlock Text="纸张大小" Style="{StaticResource LabelStyle}"/>
-                                    <ComboBox x:Name="CmbPaperSize" SelectedIndex="0" SelectionChanged="CmbPaperSize_SelectionChanged" Height="30">
+                                    <ComboBox x:Name="CmbPaperSize" SelectedIndex="0" SelectionChanged="CmbPaperSize_SelectionChanged" >
                                         <ComboBoxItem Content="A4 (210×297mm)"/>
                                         <ComboBoxItem Content="A3 (297×420mm)"/>
                                         <ComboBoxItem Content="A5 (148×210mm)"/>
@@ -453,7 +431,7 @@
                                 <!-- 图片缩放模式 -->
                                 <StackPanel Margin="0,10,10,0">
                                     <TextBlock Text="图片缩放" Style="{StaticResource LabelStyle}"/>
-                                    <ComboBox x:Name="CmbScaleMode" SelectedIndex="0" SelectionChanged="CmbScaleMode_SelectionChanged" Height="30">
+                                    <ComboBox x:Name="CmbScaleMode" SelectedIndex="0" SelectionChanged="CmbScaleMode_SelectionChanged">
                                         <ComboBoxItem Content="适应页面"/>
                                         <ComboBoxItem Content="填充页面"/>
                                         <ComboBoxItem Content="原始尺寸"/>
@@ -470,7 +448,7 @@
                                 <!-- 是否满版打印 -->
                                 <StackPanel Margin="0,10,10,0">
                                     <TextBlock Text="打印模式" Style="{StaticResource LabelStyle}"/>
-                                    <ComboBox x:Name="CmbPrintMode" SelectedIndex="0" Height="30">
+                                    <ComboBox x:Name="CmbPrintMode" SelectedIndex="0" >
                                         <ComboBoxItem Content="普通打印"/>
                                         <ComboBoxItem Content="满版打印"/>
                                         <ComboBoxItem Content="居中留白"/>
@@ -507,7 +485,7 @@
                 </StackPanel>
             </GroupBox>
             <!-- 日志输出 -->
-            <GroupBox Header="📋  日志" FontSize="20" Margin="0,0,0,20">
+            <GroupBox Header="📝 日志记录" FontSize="20" Margin="0,0,0,20">
                 <TextBox x:Name="TxtLog" IsReadOnly="True"
                          VerticalScrollBarVisibility="Auto"
                          TextWrapping="Wrap" AcceptsReturn="True"
